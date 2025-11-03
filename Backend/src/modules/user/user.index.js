@@ -1,4 +1,6 @@
-export { prisma } from "../../prisma1/client.js";
+import { PrismaClient } from '@prisma/client';
+export const prisma = new PrismaClient();
+
 export { userController } from "./user.controller.js";
 export { userService } from "./user.service.js";
 export { userRepository } from "./user.repository.js";
