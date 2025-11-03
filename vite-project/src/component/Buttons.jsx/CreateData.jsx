@@ -54,7 +54,7 @@ const CreateData = () => {
       {/* Icon Button */}
       <button
         onClick={() => setShowModal(true)}
-        className="flex items-center justify-center w-10 h-10 rounded-full bg-white/20 shadow-md hover:scale-105 transition-all backdrop-blur-md"
+        className="flex items-center justify-center w-10 h-10 rounded-full bg-pink-500 hover:cursor-pointer shadow-md hover:scale-105 transition-all backdrop-blur-md"
       >
         <img
           className="w-5 h-5 object-contain"

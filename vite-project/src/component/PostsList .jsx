@@ -42,7 +42,7 @@ const PostsList = () => {
     );
 
   return (
-    <div className="p-6 max-w-4xl mx-auto bg-black min-h-screen rounded-2xl shadow-2xl border border-pink-300/30">
+    <div className="p-6 max-w-5xl mx-auto bg-black min-h-screen rounded-2xl shadow-2xl border border-pink-300/30">
       <h2 className="text-3xl font-bold mb-6 text-center text-pink-400 tracking-wide drop-shadow-lg">
       Fetched Posts
       </h2>

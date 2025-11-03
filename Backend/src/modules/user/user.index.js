@@ -1,0 +1,5 @@
+export { prisma } from "../../prisma1/client.js";
+export { userController } from "./user.controller.js";
+export { userService } from "./user.service.js";
+export { userRepository } from "./user.repository.js";
+export { default as userRoute } from "./user.routes.js";

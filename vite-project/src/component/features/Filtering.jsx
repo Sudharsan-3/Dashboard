@@ -22,7 +22,7 @@ const Filtering = () => {
     <div className="p-2">
       <select
         onChange={handleChange}
-        className="border border-pink-400 bg-black text-white rounded-md p-2 focus:ring-2 focus:ring-pink-500"
+        className="border hover:cursor-pointer border-pink-400 bg-black text-white rounded-md p-2 focus:ring-2 focus:ring-pink-500"
       >
         {uniques.map((id, i) => (
           <option key={i} value={id} className="bg-black text-white">
