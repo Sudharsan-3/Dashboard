@@ -5,8 +5,8 @@ export const fetchPosts = createAsyncThunk(
   "posts/fetchAll",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("https://jsonplaceholder.typicode.com/posts");
-      return response.data;
+      const response = await axios.get("http://localhost:3000/data/getAllData");
+      return response.data.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Failed to fetch data");
     }
@@ -15,10 +15,9 @@ export const fetchPosts = createAsyncThunk(
 
 const initialState = {
   posts: [],
-  allPosts: [], // ✅ keep the original copy
+  allPosts: [], // ✅ original copy
   loading: false,
   error: null,
-  // filter: null,
 };
 
 const dataSlice = createSlice({
@@ -27,34 +26,43 @@ const dataSlice = createSlice({
   reducers: {
     setFilter: (state, action) => {
       const selected = action.payload;
-    
       if (selected !== "All") {
-        // ✅ Always filter from the original full dataset
         state.posts = state.allPosts.filter(
           (post) => Number(post.userId) === Number(selected)
         );
       } else {
-        // ✅ Restore all posts
         state.posts = state.allPosts;
       }
     },
-    
+
     setSeach: (state, action) => {
       state.posts = action.payload;
     },
+
     resetSearch: (state) => {
-      state.posts = state.allPosts; // ✅ restore original posts
+      state.posts = state.allPosts;
     },
-    sorting : (state,action) =>{
-      if(action.payload === "asc" ){
-        
-        state.posts = [...state.posts].sort((a,b)=> a.title.localeCompare(b.title))
+
+    sorting: (state, action) => {
+      if (action.payload === "asc") {
+        state.posts = [...state.posts].sort((a, b) =>
+          a.title.localeCompare(b.title)
+        );
       } else if (action.payload === "desc") {
-        
-        state.posts = [...state.posts].sort((a,b)=> b.title.localeCompare(a.title))
+        state.posts = [...state.posts].sort((a, b) =>
+          b.title.localeCompare(a.title)
+        );
       }
     },
+
+    // ✅ Add this new reducer
+    addPost: (state, action) => {
+      // Insert new post at top
+      state.posts.unshift(action.payload);
+      state.allPosts.unshift(action.payload);
+    },
   },
+
   extraReducers: (builder) => {
     builder
       .addCase(fetchPosts.pending, (state) => {
@@ -64,7 +72,7 @@ const dataSlice = createSlice({
       .addCase(fetchPosts.fulfilled, (state, action) => {
         state.loading = false;
         state.posts = action.payload;
-        state.allPosts = action.payload; // ✅ store original
+        state.allPosts = action.payload;
       })
       .addCase(fetchPosts.rejected, (state, action) => {
         state.loading = false;
@@ -73,5 +81,6 @@ const dataSlice = createSlice({
   },
 });
 
-export const { setFilter, setSeach, resetSearch , sorting } = dataSlice.actions;
+export const { setFilter, setSeach, resetSearch, sorting, addPost } =
+  dataSlice.actions;
 export default dataSlice.reducer;

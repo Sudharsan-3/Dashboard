@@ -81,10 +81,13 @@ const PostsList = () => {
             </div>
           </div>
         ))}
+        
       </div>
 
       {/* Pagination Controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-center mt-8 gap-2">
+     {
+     posts.length==10?" ":
+     <div className="flex flex-col sm:flex-row justify-between items-center mt-8 gap-2">
         <button
           onClick={prevPage}
           disabled={currentPage === 1}
@@ -114,7 +117,7 @@ const PostsList = () => {
         >
           Next →
         </button>
-      </div>
+      </div>}
     </div>
   );
 };

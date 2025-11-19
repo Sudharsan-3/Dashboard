@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import Sidebar from "./component/Sidebar"; // Import the new sidebar
+import CreateUser from "./component/Buttons.jsx/CreateUser";
 
 // Lazy load components
 const CreateData = lazy(() => import("./component/Buttons.jsx/CreateData"));
@@ -31,9 +32,11 @@ const App = () => {
 
               {/* Left group: Sorting + Filtering + CreateData */}
               <div className="flex flex-wrap gap-4 justify-center items-center sm:justify-start flex-1">
-                <Sorting />
+               <CreateUser /> 
+               <Sorting />
                 <Filtering />
                 <CreateData />
+                
               </div>
 
               {/* Search goes separately */}

@@ -1,3 +1,4 @@
+import { validation } from "./user.index.js";
 import { userService } from "./user.service.js";
 
 // Create new unser
@@ -34,12 +35,13 @@ export const userController = {
     getAllUser: async (req, res, next) => {
         try {
             const user = await userService.getAllUser();
-            if (!user) {
-                return res.status(204).json({
-                    success: false,
-                    message: "There is no user"
-                })
-            }
+            // if (!user) {
+            //     return res.status(204).json({
+            //         success: false,
+            //         message: "There is no user"
+            //     })
+            // }
+            validation.ensureDataExsists(user)
             return res.status(201).json({
                 success: true,
                 message: "User data loaded successfully",
