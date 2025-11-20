@@ -7,7 +7,7 @@ export const userController = {
     register: async (req, res, next) => {
         try {
             const { name } = req.body;
-
+            console.log(name , "to check the use is comming or not hiiiiiiiiiiii")
             if (!name) {
                 return res.status(400).json({
                     success: false,
@@ -32,28 +32,27 @@ export const userController = {
 
 // Get all user
 
-    getAllUser: async (req, res, next) => {
-        try {
-            const user = await userService.getAllUser();
-            // if (!user) {
-            //     return res.status(204).json({
-            //         success: false,
-            //         message: "There is no user"
-            //     })
-            // }
-            validation.ensureDataExsists(user)
-            return res.status(201).json({
-                success: true,
-                message: "User data loaded successfully",
-                data: user
-            })
-
-        } catch (error) {
-            next(error)
-
-        }
-
+getAllUser: async (req, res, next) => {
+    try {
+      const users = await userService.getAllUser();
+      if (!users || users.length === 0) {
+        return res.status(200).json({
+          success: true,
+          message: "No users found",
+          data: [],
+        });
+      }
+  
+      return res.status(200).json({
+        success: true,
+        message: "User data loaded successfully",
+        data: users,
+      });
+    } catch (error) {
+      next(error);
     }
+  }
+  
 
 };
 

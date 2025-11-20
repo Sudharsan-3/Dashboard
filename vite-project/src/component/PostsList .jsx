@@ -37,7 +37,7 @@ const PostsList = () => {
   if (error)
     return (
       <p className="text-center text-red-500 text-lg font-semibold mt-10">
-        Error: {error}
+        Error: {typeof error === "object" ? error.message : error}
       </p>
     );
 
