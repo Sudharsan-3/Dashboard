@@ -53,12 +53,19 @@ export const datasController = {
   // Get all data
   getAllData: async (req, res, next) => {
     try {
-      const data = await datasService.getAllData();
-
+      const allData = await datasService.getAllData();
+      if (!allData || allData.length === 0) {
+        return res.status(200).json({
+          success: true,
+          message: "No data found",
+          data: [],
+        });
+      }
+  
       return res.status(200).json({
         success: true,
         message: "All data fetched successfully",
-        data,
+        data: allData,
       });
     } catch (error) {
       next(error);

@@ -32,28 +32,22 @@ export const userController = {
 
 // Get all user
 
-    getAllUser: async (req, res, next) => {
-        try {
-            const user = await userService.getAllUser();
-            // if (!user) {
-            //     return res.status(204).json({
-            //         success: false,
-            //         message: "There is no user"
-            //     })
-            // }
-            validation.ensureDataExsists(user)
-            return res.status(201).json({
-                success: true,
-                message: "User data loaded successfully",
-                data: user
-            })
-
-        } catch (error) {
-            next(error)
-
-        }
-
+getAllUser: async (req, res, next) => {
+    try {
+      const users = await userService.getAllUser();
+      console.log("Fetched users:", users);
+      return res.status(200).json({
+        success: true,
+        message: "User data loaded successfully",
+        data: users
+      });
+    } catch (error) {
+      console.error("Error in getAllUser:", error);
+      next(error);
     }
+  }
+  
+  
 
 };
 

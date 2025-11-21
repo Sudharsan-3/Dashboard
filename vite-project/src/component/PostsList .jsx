@@ -34,12 +34,13 @@ const PostsList = () => {
         Loading...
       </p>
     );
-  if (error)
-    return (
-      <p className="text-center text-red-500 text-lg font-semibold mt-10">
-        Error: {error}
-      </p>
-    );
+    if (error)
+      return (
+        <p className="text-center text-red-500 text-lg font-semibold mt-10">
+          Error: {typeof error === "object" ? error.message : error}
+        </p>
+      );
+    
 
   return (
     <div className="p-6 max-w-5xl mx-auto bg-black min-h-screen rounded-2xl shadow-2xl border border-pink-300/30">
