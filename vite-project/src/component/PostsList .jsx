@@ -34,15 +34,16 @@ const PostsList = () => {
         Loading...
       </p>
     );
-  if (error)
-    return (
-      <p className="text-center text-red-500 text-lg font-semibold mt-10">
-        Error: {error}
-      </p>
-    );
+    if (error)
+      return (
+        <p className="text-center text-red-500 text-lg font-semibold mt-10">
+          Error: {typeof error === "object" ? error.message : error}
+        </p>
+      );
+    
 
   return (
-    <div className="p-6 max-w-4xl mx-auto bg-black min-h-screen rounded-2xl shadow-2xl border border-pink-300/30">
+    <div className="p-6 max-w-5xl mx-auto bg-black min-h-screen rounded-2xl shadow-2xl border border-pink-300/30">
       <h2 className="text-3xl font-bold mb-6 text-center text-pink-400 tracking-wide drop-shadow-lg">
       Fetched Posts
       </h2>
@@ -81,10 +82,13 @@ const PostsList = () => {
             </div>
           </div>
         ))}
+        
       </div>
 
       {/* Pagination Controls */}
-      <div className="flex flex-col sm:flex-row justify-between items-center mt-8 gap-2">
+     {
+     posts.length==10?" ":
+     <div className="flex flex-col sm:flex-row justify-between items-center mt-8 gap-2">
         <button
           onClick={prevPage}
           disabled={currentPage === 1}
@@ -114,7 +118,7 @@ const PostsList = () => {
         >
           Next →
         </button>
-      </div>
+      </div>}
     </div>
   );
 };

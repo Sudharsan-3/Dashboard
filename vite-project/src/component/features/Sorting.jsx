@@ -12,18 +12,18 @@ const Sorting = () => {
   };
 
   return (
-    <div className="flex items-center gap-3 p-2">
+    <div className="flex items-center gap-3 p-2 hover:cursor-pointer">
       {isAsc ? (
         <button
           onClick={() => handleClick("desc")}
-          className="bg-pink-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-pink-600 transition-all"
+          className="bg-pink-500 hover:cursor-pointer text-white px-4 py-2 rounded-lg shadow-md hover:bg-pink-600 transition-all"
         >
           Sort ↓
         </button>
       ) : (
         <button
           onClick={() => handleClick("asc")}
-          className="bg-black text-white px-4 py-2 rounded-lg shadow-md hover:bg-gray-900 transition-all"
+          className="bg-black hover:cursor-pointer text-white px-4 py-2 rounded-lg shadow-md hover:bg-gray-900 transition-all"
         >
           Sort ↑
         </button>
