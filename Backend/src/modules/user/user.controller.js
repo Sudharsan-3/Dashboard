@@ -7,6 +7,7 @@ export const userController = {
     register: async (req, res, next) => {
         try {
             const { name } = req.body;
+            console.log("controller", name);
 
             if (!name) {
                 return res.status(400).json({
